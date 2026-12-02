@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2, ArrowLeft, Layers, Columns, List, FileText, GripVertical, ArrowUp, ArrowDown } from "lucide-react";
+import { SITE_URL } from "@/lib/site-config";
 
 interface BlockItem {
   bold_title: string;
@@ -35,6 +36,7 @@ export default function VacancyForm({ vacancyId }: VacancyFormProps) {
 
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(isEdit);
+  const [canonicalTouched, setCanonicalTouched] = useState(false);
 
   // Form Fields
   const [form, setForm] = useState({
@@ -84,6 +86,17 @@ export default function VacancyForm({ vacancyId }: VacancyFormProps) {
       .replace(/(^-|-$)+/g, "");  // trim leading/trailing hyphens
   };
 
+  // Build default canonical URL for a vacancy
+  const buildDefaultCanonicalUrl = (position: string, slug: string) => {
+    const cleanSlug = slug.trim();
+    if (!cleanSlug) return "";
+    const categorySlug = (position || "general")
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, "-");
+    return `${SITE_URL}/careers/${categorySlug}/${cleanSlug}`;
+  };
+
   // Load Vacancy for Editing
   useEffect(() => {
     if (isEdit) {
@@ -97,6 +110,10 @@ export default function VacancyForm({ vacancyId }: VacancyFormProps) {
       const result = await res.json();
       if (result.success && result.data) {
         const vacancy = result.data;
+        const defaultCanonical = buildDefaultCanonicalUrl(vacancy.position || "", vacancy.slug || "");
+        const loadedCanonical = vacancy.canonical_url?.trim() || defaultCanonical;
+        setCanonicalTouched(Boolean(vacancy.canonical_url?.trim() && vacancy.canonical_url.trim() !== defaultCanonical));
+
         setForm({
           title: vacancy.title,
           slug: vacancy.slug || "",
@@ -108,7 +125,7 @@ export default function VacancyForm({ vacancyId }: VacancyFormProps) {
           meta_title: vacancy.meta_title || "",
           meta_description: vacancy.meta_description || "",
           keywords: vacancy.keywords || "",
-          canonical_url: vacancy.canonical_url || "",
+          canonical_url: loadedCanonical,
           status: vacancy.status || "published",
         });
 
@@ -406,11 +423,17 @@ export default function VacancyForm({ vacancyId }: VacancyFormProps) {
                 value={form.title}
                 onChange={(e) => {
                   const title = e.target.value;
-                  setForm((prev) => ({
-                    ...prev,
-                    title,
-                    slug: isEdit ? prev.slug : slugify(title)
-                  }));
+                  setForm((prev) => {
+                    const nextSlug = isEdit ? prev.slug : slugify(title);
+                    return {
+                      ...prev,
+                      title,
+                      slug: nextSlug,
+                      canonical_url: canonicalTouched
+                        ? prev.canonical_url
+                        : buildDefaultCanonicalUrl(prev.position, nextSlug),
+                    };
+                  });
                 }}
                 className="mt-2 w-full form-control rounded-lg px-4 py-3"
               />
@@ -424,7 +447,16 @@ export default function VacancyForm({ vacancyId }: VacancyFormProps) {
                 required
                 placeholder="e.g., senior-software-developer"
                 value={form.slug}
-                onChange={(e) => setForm({ ...form, slug: slugify(e.target.value) })}
+                onChange={(e) => {
+                  const nextSlug = slugify(e.target.value);
+                  setForm((prev) => ({
+                    ...prev,
+                    slug: nextSlug,
+                    canonical_url: canonicalTouched
+                      ? prev.canonical_url
+                      : buildDefaultCanonicalUrl(prev.position, nextSlug),
+                  }));
+                }}
                 className="mt-2 w-full form-control rounded-lg px-4 py-3 bg-gray-50 focus:bg-white"
               />
               <p className="text-xs text-slate-500 mt-2">
@@ -450,7 +482,16 @@ export default function VacancyForm({ vacancyId }: VacancyFormProps) {
                 <select
                   required
                   value={form.position}
-                  onChange={(e) => setForm({ ...form, position: e.target.value })}
+                  onChange={(e) => {
+                    const nextPosition = e.target.value;
+                    setForm((prev) => ({
+                      ...prev,
+                      position: nextPosition,
+                      canonical_url: canonicalTouched
+                        ? prev.canonical_url
+                        : buildDefaultCanonicalUrl(nextPosition, prev.slug),
+                    }));
+                  }}
                   className="mt-2 w-full form-control rounded-lg px-4 py-3 bg-white"
                 >
                   <option value="" disabled>Select Position / Category</option>
@@ -1025,9 +1066,13 @@ export default function VacancyForm({ vacancyId }: VacancyFormProps) {
           <label className="form-label font-semibold text-gray-700">Canonical URL</label>
           <input
             type="text"
-            placeholder="Canonical URL"
+            placeholder="https://goa.paruluniversity.ac.in/careers/teaching/your-slug"
             value={form.canonical_url}
-            onChange={(e) => setForm({ ...form, canonical_url: e.target.value })}
+            onChange={(e) => {
+              const val = e.target.value;
+              setCanonicalTouched(val.trim() !== "");
+              setForm({ ...form, canonical_url: val });
+            }}
             className="mt-2 w-full form-control rounded-lg px-4 py-3 bg-white border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none"
           />
         </div>

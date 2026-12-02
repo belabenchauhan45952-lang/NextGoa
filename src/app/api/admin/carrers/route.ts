@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import db from "@/lib/db";
 import { requirePermission } from "@/lib/adminAuth";
+import { SITE_URL } from "@/lib/site-config";
 
 // HELPER FUNCTION TO GENERATE A UNIQUE SLUG WITH DUPLICATE COUNTER
 export async function generateUniqueSlug(titleOrSlug: string, currentId?: number): Promise<string> {
@@ -145,6 +146,13 @@ export async function POST(req: NextRequest) {
     // Generate unique slug (fallback to title if slug not submitted)
     const slugInput = body.slug || body.title;
     const uniqueSlug = await generateUniqueSlug(slugInput);
+    const categorySlug = (body.position || "general")
+      .toString()
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, "-");
+    const defaultCanonicalUrl = `${SITE_URL}/careers/${categorySlug}/${uniqueSlug}`;
+    const canonicalUrl = body.canonical_url?.trim() || defaultCanonicalUrl;
 
     const [result]: any = await db.execute(
       `
@@ -163,7 +171,7 @@ export async function POST(req: NextRequest) {
         body.meta_title || null,
         body.meta_description || null,
         body.keywords || null,
-        body.canonical_url || null,
+        canonicalUrl,
         body.status || "published",
         JSON.stringify(body.content)
       ]

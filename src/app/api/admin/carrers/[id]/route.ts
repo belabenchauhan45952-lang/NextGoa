@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import db from "@/lib/db";
 import { requirePermission } from "@/lib/adminAuth";
 import { generateUniqueSlug } from "../route";
+import { SITE_URL } from "@/lib/site-config";
 
 // GET SINGLE ACTIVE VACANCY
 export async function GET(
@@ -89,6 +90,13 @@ export async function PUT(
     // Generate unique slug (ignore current row ID from collision checks)
     const slugInput = body.slug || body.title;
     const uniqueSlug = await generateUniqueSlug(slugInput, jobId);
+    const categorySlug = (body.position || "general")
+      .toString()
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, "-");
+    const defaultCanonicalUrl = `${SITE_URL}/careers/${categorySlug}/${uniqueSlug}`;
+    const canonicalUrl = body.canonical_url?.trim() || defaultCanonicalUrl;
 
     const [result]: any = await db.execute(
       `
@@ -107,7 +115,7 @@ export async function PUT(
         body.meta_title || null,
         body.meta_description || null,
         body.keywords || null,
-        body.canonical_url || null,
+        canonicalUrl,
         body.status || "published",
         JSON.stringify(body.content),
         jobId
