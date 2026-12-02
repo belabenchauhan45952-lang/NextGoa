@@ -1,42 +1,45 @@
 import { NextResponse } from "next/server";
 import { generateSitemap, SitemapUrl } from "@/lib/sitemaps/sitemap-utils";
 import { SITE_URL } from "@/lib/site-config";
+import db from "@/lib/db";
+
+export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const staticPaths = [
-    { path: "/careers", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/teaching/physiotherapy", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/teaching/management-studies", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/teaching/engineering-it-cs", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/teaching/applied-health-sciences", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/teaching/nursing", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/teaching/hotel-management", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/non-teaching/senior-civil-engineer", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/non-teaching/office-assistant", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/non-teaching/lab-assistant", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/non-teaching/electrician", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/non-teaching/plumber", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/non-teaching/driver", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/non-teaching/system-support-engineer", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/non-teaching/hostel-warden", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/non-teaching/security-guard", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/non-teaching/librarian", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/leadership/international-relations", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/leadership/entrepreneurship-and-innovation", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/leadership/training-placement-and-career-development", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/leadership/national-education-policy-nep", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/leadership/research-and-development", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/leadership/internal-quality-assurance-cell-iqac", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/leadership/sports-cell", changefreq: "monthly", priority: 0.9 },
-    { path: "/careers/leadership/cultural-affairs", changefreq: "monthly", priority: 0.9 }
+  let urls: SitemapUrl[] = [
+    {
+      loc: `${SITE_URL}/careers`,
+      lastmod: new Date().toISOString(),
+      changefreq: "daily",
+      priority: 0.9,
+    },
   ];
 
-  const urls: SitemapUrl[] = staticPaths.map((item) => ({
-    loc: `${SITE_URL}${item.path}`,
-    lastmod: new Date().toISOString(),
-    changefreq: item.changefreq,
-    priority: item.priority,
-  }));
+  try {
+    const [rows]: any = await db.query(
+      `SELECT slug, position, COALESCE(updated_at, created_at) AS date
+       FROM vacancies
+       WHERE is_deleted = 0 AND status = 'published' AND slug IS NOT NULL AND slug != ''`
+    );
+
+    if (rows && rows.length > 0) {
+      const dynamicUrls: SitemapUrl[] = rows.map((job: any) => {
+        const category = (job.position || "general")
+          .toLowerCase()
+          .trim()
+          .replace(/\s+/g, "-");
+        return {
+          loc: `${SITE_URL}/careers/${category}/${job.slug}`,
+          lastmod: new Date(job.date || Date.now()).toISOString(),
+          changefreq: "weekly",
+          priority: 0.9,
+        };
+      });
+      urls = [...urls, ...dynamicUrls];
+    }
+  } catch (error) {
+    console.error("[CareersSitemap] Database error:", error);
+  }
 
   const xml = generateSitemap(urls);
 
