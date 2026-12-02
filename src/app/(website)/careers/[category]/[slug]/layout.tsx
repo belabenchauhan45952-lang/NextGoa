@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   
   try {
     const [rows]: any = await db.query(
-      "SELECT meta_title, meta_description, keywords, canonical_url, title, card_description FROM vacancies WHERE slug = ? AND is_deleted = 0 LIMIT 1",
+      "SELECT meta_title, meta_description, keywords, canonical_url, title, card_description FROM vacancies WHERE slug = ? AND is_deleted = 0 AND status = 'published' LIMIT 1",
       [slug]
     );
     
