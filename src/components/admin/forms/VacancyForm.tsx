@@ -37,6 +37,8 @@ export default function VacancyForm({ vacancyId }: VacancyFormProps) {
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(isEdit);
   const [canonicalTouched, setCanonicalTouched] = useState(false);
+  const [faqs, setFaqs] = useState<{ question: string; answer: string }[]>([]);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   // Form Fields
   const [form, setForm] = useState({
@@ -136,6 +138,21 @@ export default function VacancyForm({ vacancyId }: VacancyFormProps) {
         }
         if (Array.isArray(parsedContent)) {
           setCards(parsedContent);
+        }
+
+        // Parse FAQs
+        let parsedFaqs = vacancy.faqs;
+        if (typeof parsedFaqs === "string") {
+          try {
+            parsedFaqs = JSON.parse(parsedFaqs);
+          } catch {
+            parsedFaqs = [];
+          }
+        }
+        if (Array.isArray(parsedFaqs)) {
+          setFaqs(parsedFaqs);
+        } else {
+          setFaqs([]);
         }
       } else {
         alert("Failed to load vacancy data");
@@ -340,6 +357,30 @@ export default function VacancyForm({ vacancyId }: VacancyFormProps) {
     setCards(updated);
   };
 
+  // FAQ Modifications
+  const addFaq = () => {
+    setFaqs((prev) => {
+      const next = [...prev, { question: "", answer: "" }];
+      setOpenFaq(next.length - 1);
+      return next;
+    });
+  };
+
+  const removeFaq = (index: number) => {
+    setFaqs((prev) => prev.filter((_, i) => i !== index));
+    if (openFaq === index) {
+      setOpenFaq(null);
+    }
+  };
+
+  const updateFaq = (index: number, field: "question" | "answer", value: string) => {
+    setFaqs((prev) => {
+      const updated = [...prev];
+      updated[index] = { ...updated[index], [field]: value };
+      return updated;
+    });
+  };
+
   // Submit Handler
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -348,6 +389,7 @@ export default function VacancyForm({ vacancyId }: VacancyFormProps) {
     const payload = {
       ...form,
       content: cards,
+      faqs: faqs.filter((f) => f.question.trim() && f.answer.trim()),
     };
 
     try {
@@ -1019,6 +1061,89 @@ export default function VacancyForm({ vacancyId }: VacancyFormProps) {
             </div>
           </div>
         ))}
+      </div>
+
+      {/* FAQs Section */}
+      <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm space-y-5 mt-6">
+        <div className="flex items-center justify-between border-b pb-3">
+          <div>
+            <h2 className="text-xl font-bold text-gray-800">FAQs</h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Add frequently asked questions to display at the bottom of this job posting page.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={addFaq}
+            className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition shadow-sm cursor-pointer"
+          >
+            <Plus size={16} /> Add FAQ
+          </button>
+        </div>
+
+        {faqs.length === 0 ? (
+          <p className="text-sm text-gray-500 italic">
+            No FAQs added yet. Click &quot;Add FAQ&quot; to create one.
+          </p>
+        ) : (
+          <div className="space-y-4">
+            {faqs.map((faq, index) => (
+              <div
+                key={index}
+                className="rounded-xl border border-gray-200 overflow-hidden bg-gray-50/40"
+              >
+                <div
+                  onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                  className="flex items-center justify-between px-4 py-3 bg-gray-50 border-b border-gray-200 cursor-pointer"
+                >
+                  <h3 className="font-semibold text-sm text-gray-800 truncate pr-4">
+                    FAQ {index + 1}{faq.question ? `: ${faq.question}` : ""}
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      removeFaq(index);
+                    }}
+                    className="h-8 w-8 rounded-lg bg-red-100 text-red-600 hover:bg-red-600 hover:text-white transition flex items-center justify-center shrink-0 cursor-pointer"
+                    title="Delete FAQ"
+                  >
+                    <Trash2 size={15} />
+                  </button>
+                </div>
+
+                {openFaq === index && (
+                  <div className="p-4 space-y-4 bg-white">
+                    <div>
+                      <label className="form-label font-semibold text-gray-700 text-sm">
+                        Question
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Enter question..."
+                        value={faq.question}
+                        onChange={(e) => updateFaq(index, "question", e.target.value)}
+                        className="mt-1.5 w-full form-control rounded-lg px-3.5 py-2.5 bg-white border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="form-label font-semibold text-gray-700 text-sm">
+                        Answer
+                      </label>
+                      <textarea
+                        rows={4}
+                        placeholder="Enter answer..."
+                        value={faq.answer}
+                        onChange={(e) => updateFaq(index, "answer", e.target.value)}
+                        className="mt-1.5 w-full form-control rounded-lg px-3.5 py-2.5 resize-y bg-white border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Full-width SEO Settings */}
