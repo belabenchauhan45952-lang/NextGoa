@@ -3,6 +3,7 @@ import db from "@/lib/db";
 import { requirePermission } from "@/lib/adminAuth";
 import { generateUniqueSlug } from "../route";
 import { SITE_URL } from "@/lib/site-config";
+import { ensureVacancyFaqsColumn, parseVacancyFaqs } from "@/lib/vacancies-faqs";
 
 // GET SINGLE ACTIVE VACANCY
 export async function GET(
@@ -16,12 +17,13 @@ export async function GET(
   }
 
   try {
+    await ensureVacancyFaqsColumn();
     const { id } = await params;
     const jobId = Number(id);
 
     const [rows]: any = await db.query(
       `
-      SELECT id, title, meta_title, meta_description, keywords, canonical_url, slug, department, position, location, type, card_description, status, content, created_at, updated_at
+      SELECT id, title, meta_title, meta_description, keywords, canonical_url, slug, department, position, location, type, card_description, status, content, faqs, created_at, updated_at
       FROM vacancies
       WHERE id = ? AND is_deleted = 0
       `,
@@ -70,6 +72,7 @@ export async function PUT(
   }
 
   try {
+    await ensureVacancyFaqsColumn();
     const { id } = await params;
     const jobId = Number(id);
     const body = await req.json();
@@ -97,11 +100,12 @@ export async function PUT(
       .replace(/\s+/g, "-");
     const defaultCanonicalUrl = `${SITE_URL}/careers/${categorySlug}/${uniqueSlug}`;
     const canonicalUrl = body.canonical_url?.trim() || defaultCanonicalUrl;
+    const faqs = parseVacancyFaqs(body.faqs);
 
     const [result]: any = await db.execute(
       `
       UPDATE vacancies 
-      SET title = ?, slug = ?, department = ?, position = ?, location = ?, type = ?, card_description = ?, meta_title = ?, meta_description = ?, keywords = ?, canonical_url = ?, status = ?, content = ?
+      SET title = ?, slug = ?, department = ?, position = ?, location = ?, type = ?, card_description = ?, meta_title = ?, meta_description = ?, keywords = ?, canonical_url = ?, status = ?, content = ?, faqs = ?
       WHERE id = ? AND is_deleted = 0
       `,
       [
@@ -118,6 +122,7 @@ export async function PUT(
         canonicalUrl,
         body.status || "published",
         JSON.stringify(body.content),
+        JSON.stringify(faqs),
         jobId
       ]
     );

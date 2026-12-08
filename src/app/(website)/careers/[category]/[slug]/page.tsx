@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import db from "@/lib/db";
+import CareerFaq from "@/components/career/CareerFaq";
+import { ensureVacancyFaqsColumn, parseVacancyFaqs, type VacancyFaqItem } from "@/lib/vacancies-faqs";
 
 export const dynamic = "force-dynamic";
 
@@ -36,14 +38,16 @@ interface Vacancy {
   card_description: string;
   status: string;
   content: ContentCard[];
+  faqs: VacancyFaqItem[];
 }
 
 async function getVacancy(slug: string): Promise<Vacancy | null> {
   try {
+    await ensureVacancyFaqsColumn();
     const isNumeric = /^\d+$/.test(slug);
     const [rows]: any = await db.query(
       `
-      SELECT id, title, slug, department, position, location, type, card_description, status, content
+      SELECT id, title, slug, department, position, location, type, card_description, status, content, faqs
       FROM vacancies
       WHERE (slug = ? ${isNumeric ? "OR id = ?" : ""}) AND is_deleted = 0 AND status = 'published'
       LIMIT 1
@@ -64,6 +68,8 @@ async function getVacancy(slug: string): Promise<Vacancy | null> {
         vacancy.content = [];
       }
     }
+
+    vacancy.faqs = parseVacancyFaqs(vacancy.faqs);
 
     return vacancy as Vacancy;
   } catch (error) {
@@ -218,6 +224,11 @@ export default async function CareerDetailsPage({
                   ))}
               </div>
             ))}
+
+          {/* Career FAQs */}
+          {Array.isArray(job.faqs) && job.faqs.length > 0 && (
+            <CareerFaq faqs={job.faqs} />
+          )}
         </div>
       </section>
     </main>

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import db from "@/lib/db";
 import { requirePermission } from "@/lib/adminAuth";
 import { SITE_URL } from "@/lib/site-config";
+import { ensureVacancyFaqsColumn, parseVacancyFaqs } from "@/lib/vacancies-faqs";
 
 // HELPER FUNCTION TO GENERATE A UNIQUE SLUG WITH DUPLICATE COUNTER
 export async function generateUniqueSlug(titleOrSlug: string, currentId?: number): Promise<string> {
@@ -45,6 +46,7 @@ export async function GET(req: NextRequest) {
   }
 
   try {
+    await ensureVacancyFaqsColumn();
     const { searchParams } = new URL(req.url);
 
     const page = Number(searchParams.get("page") || 1);
@@ -79,7 +81,7 @@ export async function GET(req: NextRequest) {
 
     const [rows]: any = await db.query(
       `
-      SELECT id, title, meta_title, meta_description, keywords, canonical_url, slug, department, position, location, type, card_description, status, content, created_at, updated_at
+      SELECT id, title, meta_title, meta_description, keywords, canonical_url, slug, department, position, location, type, card_description, status, content, faqs, created_at, updated_at
       FROM vacancies
       ${where}
       ORDER BY id DESC
@@ -128,6 +130,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    await ensureVacancyFaqsColumn();
     const body = await req.json();
 
     // Basic Validation
@@ -153,12 +156,13 @@ export async function POST(req: NextRequest) {
       .replace(/\s+/g, "-");
     const defaultCanonicalUrl = `${SITE_URL}/careers/${categorySlug}/${uniqueSlug}`;
     const canonicalUrl = body.canonical_url?.trim() || defaultCanonicalUrl;
+    const faqs = parseVacancyFaqs(body.faqs);
 
     const [result]: any = await db.execute(
       `
       INSERT INTO vacancies 
-      (title, slug, department, position, location, type, card_description, meta_title, meta_description, keywords, canonical_url, status, content) 
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      (title, slug, department, position, location, type, card_description, meta_title, meta_description, keywords, canonical_url, status, content, faqs) 
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `,
       [
         body.title,
@@ -173,7 +177,8 @@ export async function POST(req: NextRequest) {
         body.keywords || null,
         canonicalUrl,
         body.status || "published",
-        JSON.stringify(body.content)
+        JSON.stringify(body.content),
+        JSON.stringify(faqs)
       ]
     );
 
