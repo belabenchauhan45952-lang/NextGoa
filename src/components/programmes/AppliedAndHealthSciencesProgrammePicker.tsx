@@ -31,6 +31,20 @@ export default function AppliedAndHealthSciencesProgrammePicker() {
         specialisations: [],
         enquiryValue: spec === "Biotechnology" ? "bsc-biotech" : "bsc-microbio"
       })),
+      ...[
+        { spec: "Forensic Science", val: "bsc-forensic-science" },
+        { spec: "Food Technology", val: "bsc-food-technology" }
+      ].map(item => ({
+        title: `Bachelor of Science (B.Sc.)\n${item.spec}`,
+        isNew: true,
+        duration: "3 Years",
+        eligibility: "Candidate shall have passed 12th Examination in Science stream from a recognized board.",
+        intake: "60",
+        mode: "Full-time",
+        tuitionFee: "₹95,000",
+        specialisations: [],
+        enquiryValue: item.val
+      })),
       ...["Biotechnology", "Microbiology"].map(spec => ({
         title: `Bachelor of Science - Honors (B.Sc. Hons.) (NEP 2020)\n${spec}`, 
         duration: "4 Years", 
@@ -40,6 +54,20 @@ export default function AppliedAndHealthSciencesProgrammePicker() {
         tuitionFee: "₹95,000",
         specialisations: [],
         enquiryValue: spec === "Biotechnology" ? "bsc-hons-biotech" : "bsc-hons-microbio"
+      })),
+      ...[
+        { spec: "Forensic Science", val: "bsc-hons-forensic-science" },
+        { spec: "Food Technology", val: "bsc-hons-food-technology" }
+      ].map(item => ({
+        title: `Bachelor of Science - Honors (B.Sc. Hons.) (NEP 2020)\n${item.spec}`,
+        isNew: true,
+        duration: "4 Years",
+        eligibility: "Candidate shall have passed 12th Examination in Science stream from a recognized board.",
+        intake: "60",
+        mode: "Full-time",
+        tuitionFee: "₹95,000",
+        specialisations: [],
+        enquiryValue: item.val
       })),
       // From Allied Health
       { 
@@ -59,10 +87,85 @@ export default function AppliedAndHealthSciencesProgrammePicker() {
         mode: "Full-time",
         tuitionFee: "₹95,000",
         enquiryValue: "bmls"
+      },
+      {
+        title: "B.Sc Cardiovascular Technology",
+        isNew: true,
+        duration: "4 Years",
+        eligibility: "Candidate shall have passed 12th Examination in Science stream with Physics, Chemistry & Biology subjects from a recognized board.",
+        intake: "60",
+        mode: "Full-time",
+        tuitionFee: "₹95,000",
+        enquiryValue: "bsc-cardiovascular-technology"
+      },
+      {
+        title: "Bachelor in Psychology (B.Psy)",
+        isNew: true,
+        duration: "4 Years",
+        eligibility: "Candidate shall have passed 12th Examination in Science stream with Physics, Chemistry & Biology subjects from a recognized board.",
+        intake: "60",
+        mode: "Full-time",
+        tuitionFee: "₹95,000",
+        enquiryValue: "bpsy"
+      },
+      {
+        title: "Bachelor of Medical Radiology and Imaging Technology (B.MRIT)",
+        isNew: true,
+        duration: "4 Years",
+        eligibility: "Candidate shall have passed 12th Examination in Science stream with Physics, Chemistry & Biology subjects from a recognized board.",
+        intake: "60",
+        mode: "Full-time",
+        tuitionFee: "₹95,000",
+        enquiryValue: "bmrit"
       }
     ],
     "Master's": [
-      // From Applied Sciences
+      // 1-Year M.Sc. Programmes
+      {
+        title: "Master of Science (M.Sc.)\nBiotechnology",
+        isNew: true,
+        duration: "1 Year",
+        eligibility: "Candidate shall have passed B.Sc in Biotechnology/Life Sciences/Microbiology/Biochemistry/Botany/Zoology/Genetics from a recognized university.",
+        intake: "30",
+        mode: "Full-time",
+        tuitionFee: "₹2,02,500",
+        specialisations: [],
+        enquiryValue: "msc-biotech"
+      },
+      {
+        title: "Master of Science (M.Sc.)\nForensic Science",
+        isNew: true,
+        duration: "1 Year",
+        eligibility: "Candidate shall have passed B.Sc. in Forensic Science/Life Sciences/Chemistry from a recognized university.",
+        intake: "30",
+        mode: "Full-time",
+        tuitionFee: "₹2,02,500",
+        specialisations: [],
+        enquiryValue: "msc-forensic-science"
+      },
+      {
+        title: "Master of Science (M.Sc.)\nFood Technology",
+        isNew: true,
+        duration: "1 Year",
+        eligibility: "Candidate shall have passed B.Sc in Food Technology/Food Science/Biotechnology/Microbiology/Biochemistry from a recognized university.",
+        intake: "30",
+        mode: "Full-time",
+        tuitionFee: "₹2,02,500",
+        specialisations: [],
+        enquiryValue: "msc-food-technology"
+      },
+      {
+        title: "Master of Science (M.Sc.)\nMicrobiology",
+        isNew: true,
+        duration: "1 Year",
+        eligibility: "Candidate shall have passed B.Sc. in Microbiology/Life Sciences/Biotechnology from a recognized university.",
+        intake: "30",
+        mode: "Full-time",
+        tuitionFee: "₹2,02,500",
+        specialisations: [],
+        enquiryValue: "msc-microbio"
+      },
+      // 2-Year M.Sc. Programmes
       {
         title: "Master of Science (M.Sc.)\nBiotechnology",
         duration: "2 Years",
@@ -82,6 +185,28 @@ export default function AppliedAndHealthSciencesProgrammePicker() {
         tuitionFee: "₹1,10,000",
         specialisations: [],
         enquiryValue: "msc-microbio"
+      },
+      {
+        title: "Master of Science (M.Sc.)\nForensic Science",
+        isNew: true,
+        duration: "2 Years",
+        eligibility: "Candidate shall have passed B.Sc. in Forensic Science/Life Sciences/Chemistry from a recognized university.",
+        intake: "30",
+        mode: "Full-time",
+        tuitionFee: "₹1,10,000",
+        specialisations: [],
+        enquiryValue: "msc-forensic-science"
+      },
+      {
+        title: "Master of Science (M.Sc.)\nFood Technology",
+        isNew: true,
+        duration: "2 Years",
+        eligibility: "Candidate shall have passed B.Sc in Food Technology/Food Science/Biotechnology/Microbiology/Biochemistry from a recognized university.",
+        intake: "30",
+        mode: "Full-time",
+        tuitionFee: "₹1,10,000",
+        specialisations: [],
+        enquiryValue: "msc-food-technology"
       }
     ],
     "Doctoral Programs": [
@@ -155,6 +280,7 @@ export default function AppliedAndHealthSciencesProgrammePicker() {
               tuitionFee={prog.tuitionFee}
               intake={prog.intake}
               mode={prog.mode}
+              isNew={prog.isNew}
               enquiryValue={prog.enquiryValue}
             />
           ))}
