@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 const allCourses = [
   // Engineering - Diploma
   { value: "diploma-computer-engineering", label: "Diploma in Computer Engineering", faculty: "Engineering" },
+  { value: "diploma-ai-data-science", label: "Diploma in Artificial Intelligence and Data Science", faculty: "Engineering" },
+  { value: "diploma-cyber-security", label: "Diploma in Cyber System & Information Security", faculty: "Engineering" },
   // Engineering - B.Tech
   { value: "btech-cse", label: "B.Tech. Computer Science & Engineering", faculty: "Engineering" },
   { value: "btech-cse-ai", label: "B.Tech. CSE with Artificial Intelligence", faculty: "Engineering" },
@@ -14,9 +16,18 @@ const allCourses = [
   { value: "btech-cse-aiml", label: "B.Tech. CSE with AI & Machine Learning", faculty: "Engineering" },
   { value: "btech-cse-quantum", label: "B.Tech. CSE with Quantum Computing", faculty: "Engineering" },
   { value: "btech-lateral", label: "B.Tech. Lateral Entry - Computer Science and Engineering", faculty: "Engineering" },
+  { value: "btech-lateral-aiml", label: "B.Tech. Lateral Entry - CSE with AI & Machine Learning", faculty: "Engineering" },
+  { value: "btech-lateral-aids", label: "B.Tech. Lateral Entry - CSE with AI & Data Science", faculty: "Engineering" },
+  { value: "btech-lateral-ai", label: "B.Tech. Lateral Entry - CSE with Artificial Intelligence", faculty: "Engineering" },
+  { value: "btech-lateral-cybersecurity", label: "B.Tech. Lateral Entry - CSE with Cyber Security", faculty: "Engineering" },
+  { value: "btech-lateral-quantum", label: "B.Tech. Lateral Entry - CSE with Quantum Computing in AI", faculty: "Engineering" },
+  // Engineering - M.Tech
+  { value: "mtech-aids", label: "M.Tech. Artificial Intelligence and Data Science", faculty: "Engineering" },
+  { value: "mtech-cse-cybersecurity", label: "M.Tech. CSE with Cyber Security", faculty: "Engineering" },
   // Computer Applications
   { value: "bca", label: "Bachelor of Computer Applications (BCA)", faculty: "Computer Applications" },
   { value: "mca", label: "Master of Computer Applications (MCA)", faculty: "Computer Applications" },
+  { value: "msc-it", label: "Master of Science in Information Technology (M.Sc. - IT)", faculty: "Computer Applications" },
   // Management
   { value: "bba", label: "Bachelor of Business Administration (BBA)", faculty: "Management" },
   { value: "bba-hons", label: "BBA Honours (NEP 2020)", faculty: "Management" },
@@ -31,19 +42,30 @@ const allCourses = [
   // Physiotherapy
   { value: "bpt", label: "Bachelor of Physiotherapy (BPT)", faculty: "Physiotherapy" },
   // Hotel Management
+  { value: "dhmct", label: "Diploma in Hotel Management and Catering Technology (DHMCT)", faculty: "Hotel Management" },
   { value: "bhmct", label: "BHMCT", faculty: "Hotel Management" },
   { value: "bsc-hotel-management", label: "Bachelor of Science - Hotel Management", faculty: "Hotel Management" },
   { value: "bsc-hons-hotel-management", label: "B.Sc Hons. - Hotel Management", faculty: "Hotel Management" },
+  { value: "bba-hons-airlines-tourism-hospitality", label: "BBA Hons. - Airlines, Tourism and Hospitality Management", faculty: "Hotel Management" },
   // Allied and Healthcare Sciences
   { value: "baott", label: "B.AOTT (Operation Theater Tech)", faculty: "Applied and Health Sciences" },
   { value: "bmls", label: "BMLS (Medical Laboratory Sciences)", faculty: "Applied and Health Sciences" },
+  { value: "bsc-cardiovascular-technology", label: "B.Sc Cardiovascular Technology", faculty: "Applied and Health Sciences" },
+  { value: "bpsy", label: "Bachelor in Psychology (B.Psy)", faculty: "Applied and Health Sciences" },
+  { value: "bmrit", label: "Bachelor of Medical Radiology and Imaging Technology (B.MRIT)", faculty: "Applied and Health Sciences" },
   // Applied Sciences
   { value: "bsc-biotech", label: "B.Sc. Biotechnology", faculty: "Applied and Health Sciences" },
   { value: "bsc-microbio", label: "B.Sc. Microbiology", faculty: "Applied and Health Sciences" },
   { value: "bsc-hons-biotech", label: "B.Sc. Hons. Biotechnology", faculty: "Applied and Health Sciences" },
   { value: "bsc-hons-microbio", label: "B.Sc. Hons. Microbiology", faculty: "Applied and Health Sciences" },
+  { value: "bsc-forensic-science", label: "B.Sc. Forensic Science", faculty: "Applied and Health Sciences" },
+  { value: "bsc-food-technology", label: "B.Sc. Food Technology", faculty: "Applied and Health Sciences" },
+  { value: "bsc-hons-forensic-science", label: "B.Sc. Hons. Forensic Science", faculty: "Applied and Health Sciences" },
+  { value: "bsc-hons-food-technology", label: "B.Sc. Hons. Food Technology", faculty: "Applied and Health Sciences" },
   { value: "msc-biotech", label: "M.Sc. Biotechnology", faculty: "Applied and Health Sciences" },
   { value: "msc-microbio", label: "M.Sc. Microbiology", faculty: "Applied and Health Sciences" },
+  { value: "msc-forensic-science", label: "M.Sc. Forensic Science", faculty: "Applied and Health Sciences" },
+  { value: "msc-food-technology", label: "M.Sc. Food Technology", faculty: "Applied and Health Sciences" },
   // Doctorate
   { value: "phd", label: "Doctor of Philosophy (Ph.D.)", faculty: "Doctorate" },
 ];

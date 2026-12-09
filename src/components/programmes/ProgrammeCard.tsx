@@ -24,17 +24,9 @@ export default function ProgrammeCard({ title, duration, eligibility, intake, mo
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
 
-  let themeColor = "#0CAADD"; // Default Blue for Bachelor's
-  
+  const themeColor = "#0CAADD"; // Blue theme for all programmes
+
   const t = title.toLowerCase();
-  const isMaster = t.includes("master") || t.includes("m.tech") || t.includes("m.pharm") || t.includes("mba") || t.includes("m.p.t") || t.includes("m.sc") || t.includes("msc");
-  const isDiploma = t.includes("diploma") || t.includes("g.n.m") || t.includes("d.pharm");
-  const isLateral = t.includes("lateral");
-  
-  if (level === "Master's" || isMaster) themeColor = "#E73649"; // Red
-  else if (level === "Diploma" || isDiploma) themeColor = "#1C1C1D"; // Black
-  else if (level === "Lateral Entry" || isLateral) themeColor = "#E73649"; // Red
-  else if (level === "Bachelor's") themeColor = "#0CAADD"; // Blue
 
   // Only show "New and In-demand" if explicitly true, or automatically if it's a B.Tech specialization (contains "with" and "b.tech")
   const isSpecialization = t.includes("with");

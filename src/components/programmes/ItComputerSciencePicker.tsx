@@ -81,7 +81,27 @@ export default function ItComputerSciencePicker() {
     }))
   ];
 
+  const mcaOneYearEligibility = "Candidates who have successfully completed a 4-year undergraduate degree (Honours / with Research Component) in the relevant or allied discipline from a recognized university, with a minimum of 55% marks or equivalent CGPA (50% for reserved categories), in accordance with NEP 2020 and UGC guidelines.";
+
+  const mcaOneYearSpecialisations = [
+    "Artificial Intelligence",
+    "Cyber Security",
+    "Artificial Intelligence and Data Science",
+    "Artificial Intelligence and Machine Learning",
+    "Quantum Computing in Artificial Intelligence"
+  ];
+
   const mcaProgrammes: Programme[] = [
+    ...mcaOneYearSpecialisations.map(spec => ({
+      title: `Master of Computer Application (MCA)\nwith ${spec}`,
+      isNew: true,
+      duration: "1 Year",
+      eligibility: mcaOneYearEligibility,
+      intake: "120",
+      mode: "Full-time",
+      tuitionFee: "₹2,02,500",
+      enquiryValue: "mca"
+    })),
     {
       title: "Master of Computer Application (MCA)\nGeneral",
       duration: "2 Years",
@@ -100,6 +120,36 @@ export default function ItComputerSciencePicker() {
       mode: "Full-time",
       tuitionFee: "₹1,35,000",
       enquiryValue: "mca"
+    })),
+    ...["Artificial Intelligence", "Cyber Security and Forensics"].map(spec => ({
+      title: `Master of Science in Information Technology (M.Sc. - IT)\nwith ${spec}`,
+      isNew: true,
+      duration: "1 Year",
+      eligibility: mcaOneYearEligibility,
+      intake: "120",
+      mode: "Full-time",
+      tuitionFee: "₹1,92,500",
+      enquiryValue: "msc-it"
+    })),
+    {
+      title: "Master of Science in Information Technology (M.Sc. - IT)\nGeneral",
+      isNew: true,
+      duration: "2 Years",
+      eligibility: mcaEligibility,
+      intake: "120",
+      mode: "Full-time",
+      tuitionFee: "₹1,35,000",
+      enquiryValue: "msc-it"
+    },
+    ...["Artificial Intelligence", "Cyber Security and Forensics"].map(spec => ({
+      title: `Master of Science in Information Technology (M.Sc. - IT)\nwith ${spec}`,
+      isNew: true,
+      duration: "2 Years",
+      eligibility: mcaEligibility,
+      intake: "120",
+      mode: "Full-time",
+      tuitionFee: "₹1,35,000",
+      enquiryValue: "msc-it"
     }))
   ];
 
@@ -178,6 +228,7 @@ export default function ItComputerSciencePicker() {
               tuitionFee={prog.tuitionFee}
               intake={prog.intake}
               mode={prog.mode}
+              isNew={prog.isNew}
               enquiryValue={prog.enquiryValue}
             />
           ))}

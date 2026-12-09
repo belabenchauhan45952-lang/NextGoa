@@ -7,6 +7,17 @@ export default function HotelManagementProgrammePicker() {
   const [activeLevel, setActiveLevel] = useState<string>("Bachelor's");
 
   const hmProgrammes = [
+    {
+      title: "Diploma in Hotel Management\nand Catering Technology (DHMCT)",
+      level: "Diploma",
+      isNew: true,
+      duration: "3 Years",
+      eligibility: "Candidate shall have passed 10th Examination with English, Maths and Science subjects from a recognized board.",
+      intake: "60",
+      mode: "Full-time",
+      tuitionFee: "₹65,000",
+      enquiryValue: "dhmct"
+    },
     { 
       title: "BHMCT",
       level: "Bachelor's",
@@ -36,6 +47,17 @@ export default function HotelManagementProgrammePicker() {
       mode: "Full-time",
       tuitionFee: "₹1,00,000",
       enquiryValue: "bsc-hons-hotel-management"
+    },
+    {
+      title: "Bachelor of Business Administration - Honors (BBA. Hons.)\nAirlines, Tourism and Hospitality Management",
+      level: "Bachelor's",
+      isNew: true,
+      duration: "4 Years",
+      eligibility: "Candidate shall have passed 12th Examination in any stream (Science/Commerce/Arts) with English subject from a recognized board.",
+      intake: "60",
+      mode: "Full-time",
+      tuitionFee: "₹1,10,000",
+      enquiryValue: "bba-hons-airlines-tourism-hospitality"
     }
   ];
 
@@ -63,7 +85,7 @@ export default function HotelManagementProgrammePicker() {
                 onClick={() => setActiveLevel(level)}
                 className={`rounded-full px-8 sm:px-10 py-3.5 sm:py-4 font-bold text-[16px] sm:text-[18px] transition-all duration-200 border ${
                   activeLevel === level
-                    ? "bg-[#E73649] text-white border-[#E73649] shadow-md shadow-[#E73649]/20"
+                    ? "bg-[#0CAADD] text-white border-[#0CAADD] shadow-md shadow-[#0CAADD]/20"
                     : "bg-transparent text-ink border-gray-200 hover:border-gray-300 hover:bg-gray-50"
                 }`}
               >
@@ -84,6 +106,7 @@ export default function HotelManagementProgrammePicker() {
               tuitionFee={prog.tuitionFee}
               intake={prog.intake}
               mode={prog.mode}
+              isNew={prog.isNew}
               enquiryValue={prog.enquiryValue}
             />
           ))}
