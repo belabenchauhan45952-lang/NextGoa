@@ -49,16 +49,25 @@ export default async function FacultyBlogs({ facultySlug }: { facultySlug: strin
     );
 
     if (rows && rows.length > 0) {
-      stories = rows.map((blog: any) => ({
-        tag: blog.category_names || "General",
-        tagClass: "bg-brand/10 text-brand ring-1 ring-brand/20",
-        title: blog.title,
-        body: blog.excerpt,
-        image: blog.featured_image,
-        link: `/blog/${blog.slug}`,
-        date: blog.publish_at || blog.created_at,
-        author_name: blog.author_name,
-      }));
+      stories = rows.map((blog: any) => {
+        const basePath =
+          blog.blog_type === "event"
+            ? "/events"
+            : blog.blog_type === "news"
+              ? "/news"
+              : "/blog";
+
+        return {
+          tag: blog.category_names || "General",
+          tagClass: "bg-brand/10 text-brand ring-1 ring-brand/20",
+          title: blog.title,
+          body: blog.excerpt,
+          image: blog.featured_image,
+          link: `${basePath}/${blog.slug}`,
+          date: blog.publish_at || blog.created_at,
+          author_name: blog.author_name,
+        };
+      });
     }
   } catch (error) {
     console.error(`[FacultyBlogs] Failed to fetch blogs for ${facultySlug}:`, error);
