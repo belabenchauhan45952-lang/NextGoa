@@ -44,7 +44,7 @@ export default function RecruitersAndDestinations({ slug }: { slug?: string }) {
     "DCB Bank.png", "DMart.png", "DTDC Express Ltd.jpg", "Dbcorp_logo.png",
     "Dicabs logo.png", "GODREJ.png", "HDFC_Life_Logo.svg.png", "Haldiram_s_2024_Logo.svg.png",
     "IndusInd_Bank_SVG_Logo.svg.png", "Joyalukkas.jpg", "Kiosist.png", "LOGO-TORRECID-2021.jpg",
-    "McKinley Rice, Inc..jpg", "Muthoot.png", "NUMERATOR.jpg", "NielsenIQ.png",
+    "mckinley-rice-inc.jpg", "Muthoot.png", "NUMERATOR.jpg", "NielsenIQ.png",
     "OM LOGISTIC.jpg", "Odoo-Logo.wine.png", "PANTALOONS.png", "RGB-Withum-Digital.png",
     "SEW_LOGO.svg.png", "SWIGGY.png", "Shadowfax.png", "ZOMATO.png", "ZYDUS H.png",
     "bosch logo.png", "mirae-asset-sharekhan-logo.jpg", "suzlon_logo.jpg"

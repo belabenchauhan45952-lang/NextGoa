@@ -18,9 +18,9 @@ export function HowToApply() {
           <div className="flex flex-col md:flex-row gap-6 w-full justify-center text-left">
             {/* Yellow Card (Callback) */}
             <div className="relative w-full md:w-[36%] min-h-[250px] rounded-[20px] overflow-hidden shadow-sm flex items-start">
-              <img 
-                src="/admissions/step2.svg" 
-                alt="" 
+              <img
+                src="/admissions/step2.svg"
+                alt=""
                 className="absolute inset-0 w-full h-full object-cover"
               />
               <div className="w-full flex justify-end p-6 sm:pt-12 sm:pr-8 relative z-10">
@@ -35,12 +35,12 @@ export function HowToApply() {
                 </div>
               </div>
             </div>
-            
+
             {/* Blue Card (Digital) */}
             <div className="relative w-full md:w-[64%] min-h-[250px] rounded-[20px] overflow-hidden shadow-sm flex items-start">
-              <img 
-                src="/admissions/step3.svg" 
-                alt="" 
+              <img
+                src="/admissions/step3.svg"
+                alt=""
                 className="absolute inset-0 w-full h-full object-cover"
               />
               <div className="w-full flex justify-end p-6 sm:pt-12 sm:pr-12 relative z-10">
@@ -49,10 +49,10 @@ export function HowToApply() {
                   <p className="text-white/90 text-lg leading-relaxed mb-5 pr-4 font-poppins">
                     Apply through the official PU Goa admissions portal and upload documents digitally.
                   </p>
-                  <a 
-                    href="http://admissions.paruluniversity.ac.in/" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
+                  <a
+                    href="https://admissions.paruluniversity.ac.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     data-track
                     data-track-event="cta_click"
                     data-track-text="Apply Now"
@@ -70,9 +70,9 @@ export function HowToApply() {
           <div className="flex flex-col md:flex-row gap-6 w-full justify-center text-left">
             {/* Red Card (WhatsApp) */}
             <div className="relative w-full md:w-[64%] min-h-[250px] rounded-[20px] overflow-hidden shadow-sm flex items-start">
-              <img 
-                src="/admissions/step4.svg" 
-                alt="" 
+              <img
+                src="/admissions/step4.svg"
+                alt=""
                 className="absolute inset-0 w-full h-full object-cover"
               />
               <div className="w-full flex justify-end p-6 sm:pt-12 sm:pr-12 relative z-10">
@@ -81,10 +81,10 @@ export function HowToApply() {
                   <p className="text-white/90 text-lg leading-relaxed mb-5 font-poppins">
                     Ask quick questions on programmes, fees or eligibility - instant answers.
                   </p>
-                  <a 
-                    href="https://wa.me/919558210145" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
+                  <a
+                    href="https://wa.me/919558210145"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     data-track
                     data-track-event="whatsapp_click"
                     data-track-text="Chat on WhatsApp"
@@ -99,9 +99,9 @@ export function HowToApply() {
 
             {/* Black Card (Visit Campus) */}
             <div className="relative w-full md:w-[36%] min-h-[250px] rounded-[20px] overflow-hidden shadow-sm flex items-start">
-              <img 
-                src="/admissions/step1.svg" 
-                alt="" 
+              <img
+                src="/admissions/step1.svg"
+                alt=""
                 className="absolute inset-0 w-full h-full object-cover"
               />
               <div className="w-full flex justify-end p-6 sm:pt-12 sm:pr-8 relative z-10">
@@ -110,7 +110,7 @@ export function HowToApply() {
                   <p className="text-white/80 text-base leading-relaxed mb-4 font-poppins">
                     Book a campus tour and apply on the spot with our admissions team.
                   </p>
-                  <button data-campus-visit-trigger="true" 
+                  <button data-campus-visit-trigger="true"
                     className="bg-[#fedb2f] hover:bg-[#e5c52a] text-ink text-base font-bold py-2 px-5 rounded-full transition-colors font-poppins">
                     Book Campus Tour!
                   </button>
@@ -124,11 +124,11 @@ export function HowToApply() {
         <div className="flex md:hidden flex-col gap-6">
           {/* Yellow Card (Callback) */}
           <div className="relative w-full aspect-[630/372] rounded-[20px] overflow-hidden shadow-sm flex items-center p-4 sm:p-6">
-            <Image 
-              src="/connect/Group 32874.png" 
-              alt="" 
+            <Image
+              src="/connect/Group 32874.png"
+              alt=""
               className="absolute inset-0 w-full h-full object-cover"
-            width={1200} height={1200} />
+              width={1200} height={1200} />
             <div className="w-[52%] relative z-10 flex flex-col items-start text-left ml-auto">
               <h4 className="text-2xl xs:text-3xl font-bold text-ink mb-1 leading-tight">Callback</h4>
               <p className="text-ink/80 text-xs xs:text-sm leading-snug mb-2 pr-1 font-poppins">
@@ -142,20 +142,20 @@ export function HowToApply() {
 
           {/* Blue Card (Digital) */}
           <div className="relative w-full aspect-[630/938] rounded-[20px] overflow-hidden shadow-sm flex flex-col justify-between p-8 sm:p-12">
-            <Image 
-              src="/connect/Group 32873.png" 
-              alt="" 
+            <Image
+              src="/connect/Group 32873.png"
+              alt=""
               className="absolute inset-0 w-full h-full object-cover"
-            width={1200} height={1200} />
+              width={1200} height={1200} />
             <div className="relative z-10 text-left">
               <h4 className="text-5xl sm:text-6xl font-bold text-white mb-4 tracking-tight">Digital</h4>
               <p className="text-white/95 text-lg sm:text-xl leading-relaxed mb-6 max-w-[95%] font-medium font-poppins">
                 Apply through the official PU Goa admissions portal and upload documents digitally.
               </p>
-              <a 
-                href="http://admissions.paruluniversity.ac.in/" 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href="https://admissions.paruluniversity.ac.in/"
+                target="_blank"
+                rel="noopener noreferrer"
                 data-track
                 data-track-event="cta_click"
                 data-track-text="Apply Now"
@@ -171,20 +171,20 @@ export function HowToApply() {
 
           {/* Red Card (WhatsApp) */}
           <div className="relative w-full aspect-[630/921] rounded-[20px] overflow-hidden shadow-sm flex flex-col justify-between p-8 sm:p-12">
-            <Image 
-              src="/connect/Group 32871.png" 
-              alt="" 
+            <Image
+              src="/connect/Group 32871.png"
+              alt=""
               className="absolute inset-0 w-full h-full object-cover"
-            width={1200} height={1200} />
+              width={1200} height={1200} />
             <div className="relative z-10 text-left">
               <h4 className="text-5xl sm:text-6xl font-bold text-white mb-4 tracking-tight">WhatsApp</h4>
               <p className="text-white/95 text-lg sm:text-xl leading-relaxed mb-6 max-w-[95%] font-medium font-poppins">
                 Ask quick questions on programmes, fees or eligibility - instant answers.
               </p>
-              <a 
-                href="https://wa.me/919558210145" 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href="https://wa.me/919558210145"
+                target="_blank"
+                rel="noopener noreferrer"
                 data-track
                 data-track-event="whatsapp_click"
                 data-track-text="Chat on WhatsApp"
@@ -200,13 +200,13 @@ export function HowToApply() {
 
           {/* Black Card (Visit Campus) */}
           <div className="relative w-full aspect-[630/375] rounded-[20px] overflow-hidden shadow-sm flex items-center p-4 sm:p-6">
-            <Image 
-              src="/connect/Group 32872.png" 
-              alt="" 
+            <Image
+              src="/connect/Group 32872.png"
+              alt=""
               className="absolute inset-0 w-full h-full object-cover"
-            width={1200} height={1200} />
+              width={1200} height={1200} />
             <div className="w-[52%] relative z-10 flex flex-col items-start text-left ml-auto">
-              <h4 className="text-2xl xs:text-3xl font-bold text-white mb-1 leading-tight">Visit<br/>Campus</h4>
+              <h4 className="text-2xl xs:text-3xl font-bold text-white mb-1 leading-tight">Visit<br />Campus</h4>
               <p className="text-white/80 text-xs xs:text-sm leading-snug mb-2 font-poppins">
                 Book a campus tour and apply on the spot with our admissions team.
               </p>
