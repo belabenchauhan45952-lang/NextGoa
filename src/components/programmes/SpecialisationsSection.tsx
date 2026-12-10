@@ -27,7 +27,6 @@ const specialisationsData = [
       "Finance",
       "Human Resource",
       "Marketing",
-      "Operations Management",
     ],
   },
 ];

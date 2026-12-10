@@ -54,7 +54,7 @@ export default function ManagementSpecialisations() {
             </h4>
             
             <div className="flex flex-wrap gap-3 mb-10">
-              {["Business Analytics", "Finance", "Human Resource", "Marketing", "Operations Management"].map((spec, idx) => (
+              {["Business Analytics", "Finance", "Human Resource", "Marketing"].map((spec, idx) => (
                 <span 
                   key={idx}
                   className="bg-white text-ink font-medium text-[14px] px-5 py-2.5 rounded-full shadow-sm"

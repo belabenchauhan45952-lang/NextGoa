@@ -50,7 +50,7 @@ export default function ManagementProgrammePicker() {
         specialisations: [],
         enquiryValue: "bba-hons"
       })),
-      ...["Data Analytics", "Financial Management", "Human Resource", "Marketing", "Logistics and Supply Chain Management"].map(spec => ({
+      ...["Data Analytics", "Financial Management", "Human Resource Management", "Marketing", "Logistics and Supply Chain Management"].map(spec => ({
         title: `BBA Honours (NEP 2020)\n${spec}`,
         duration: "4 Years",
         eligibility: "Candidate shall have passed 12th Examination in any stream (Science/Commerce/Arts) with English subject from a recognized board.",
@@ -107,8 +107,9 @@ export default function ManagementProgrammePicker() {
         tuitionFee: "₹2,00,000",
         specialisations: [],
         enquiryValue: "mba"
-      })),
-      ...["Business Analytics", "Finance", "Human Resource", "Marketing", "Operations Management"].map(spec => ({
+      }))
+      /*,
+      ...["Business Analytics", "Finance", "Human Resource Management", "Marketing", "Operations Management"].map(spec => ({
         title: `Master of Business\nAdministration (MBA) - ${spec}`,
         duration: "2 Years",
         eligibility: "Candidate shall have passed Graduation with minimum of 50% for Open category (45% for Reserved category) from a recognized university.",
@@ -117,7 +118,7 @@ export default function ManagementProgrammePicker() {
         tuitionFee: "₹2,00,000",
         specialisations: [],
         enquiryValue: "mba"
-      }))
+      }))*/
     ],
     "Doctoral Programs": [
       {
