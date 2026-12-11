@@ -35,7 +35,7 @@ export default function StudyAbroadInvestment() {
               <p className="text-gray-300 text-[15px] md:text-[15px] mb-2 font-medium">PU Goa Portion</p>
               <h3 className="text-white text-[30px] md:text-3xl font-bold mb-4 leading-tight">Standard PU Goa fee</h3>
               <p className="text-gray-300 text-[16px] leading-relaxed mb-8">
-                Programme fee for the years spent at PU Goa. See the admissions brochure for the 2026-27 fee structure by faculty.
+                Programme fee for the years spent at PU Goa. See the admissions brochure for the 2027-28 fee structure by faculty.
               </p>
             </div>
             <div>

@@ -38,9 +38,9 @@ function PhoneIcon() {
  * a dark overlay so the white copy stays legible.
  */
 export function FinalCta({
-  eyebrow = "Admissions Open 2026",
+  eyebrow = "Admissions Open 2027-28",
   title = "Ready to begin?",
-  description = "Admissions are open for the 2026 academic year. Explore programmes, check eligibility, and take the first step toward a life worth talking about.",
+  description = "Admissions are open for the 2027-28 academic year. Explore programmes, check eligibility, and take the first step toward a life worth talking about.",
   actions = [],
   background = "gradient",
 }: FinalCtaProps) {
@@ -79,8 +79,8 @@ export function FinalCta({
                       "data-track-header": "Talk to Us",
                     } : {}),
                     className: `inline-flex min-h-12 w-full max-w-[280px] sm:w-auto sm:max-w-none items-center justify-center gap-2 rounded-full px-6 font-sans text-[16px] font-bold transition ${isPrimary
-                        ? "bg-brand text-white hover:bg-brand-dark"
-                        : "border border-white/30 bg-white/20 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_10px_30px_rgba(0,0,0,0.18)] backdrop-blur-md hover:bg-white/30"
+                      ? "bg-brand text-white hover:bg-brand-dark"
+                      : "border border-white/30 bg-white/20 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_10px_30px_rgba(0,0,0,0.18)] backdrop-blur-md hover:bg-white/30"
                       }`
                   };
 

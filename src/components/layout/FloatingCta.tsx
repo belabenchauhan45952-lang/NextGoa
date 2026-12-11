@@ -18,11 +18,11 @@ export default function FloatingCta() {
           data-enquiry-trigger="true"
           data-track
           data-track-event="popup_form_click"
-          data-track-text="Apply for 2026"
+          data-track-text="Apply for 2027-28"
           data-track-header="NA"
           className="bg-[#E73649] text-white font-bold text-[14px] sm:text-[16px] px-6 sm:px-8 py-3 rounded-full hover:bg-[#D62B3D] transition-colors whitespace-nowrap"
         >
-          Apply for 2026 &rarr;
+          Apply for 2027-28 &rarr;
         </button>
         <button 
           data-enquiry-trigger="true"

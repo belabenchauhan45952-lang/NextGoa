@@ -126,7 +126,7 @@ export default function TrendingSection() {
           <div className="flex flex-col text-white lg:pr-4 relative z-10">
             <h2 className="section-subheading text-white">Trending now</h2>
             <h3 className="text-[#FFD523] mt-2 leading-[1.1] section-heading">
-              Limited seats for<br/>2026-27
+              Limited seats for<br/>2027-28
             </h3>
             
             {/* Card Section */}

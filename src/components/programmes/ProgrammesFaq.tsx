@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 const faqs: FaqItem[] = [
   {
     question: "What degree structures are offered at Parul University Goa?",
-    answer: "PU Goa offers 27 programmes across eight faculties for the 2026-27 academic year, ranging from Diploma to Doctoral level. These cover Engineering, IT and Computer Science; Management Studies; Pharmacy; Nursing; Physiotherapy; Allied and Healthcare Sciences; Hotel Management and Catering Technology; and PhD. The popular courses are Cyber Security and Data Science; MBA with specialisations in Analytics and Finance; B.Pharm; B.Sc. Nursing; BPT; and BHMCT in Hotel Management and Catering Technology.",
+    answer: "PU Goa offers 27 programmes across eight faculties for the 2027-28 academic year, ranging from Diploma to Doctoral level. These cover Engineering, IT and Computer Science; Management Studies; Pharmacy; Nursing; Physiotherapy; Allied and Healthcare Sciences; Hotel Management and Catering Technology; and PhD. The popular courses are Cyber Security and Data Science; MBA with specialisations in Analytics and Finance; B.Pharm; B.Sc. Nursing; BPT; and BHMCT in Hotel Management and Catering Technology.",
   }
 ];
 

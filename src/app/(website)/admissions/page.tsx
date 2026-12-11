@@ -17,8 +17,8 @@ import { breadcrumbSchema } from "@/lib/structured-data";
 import { admissionsFaqs } from "@/data/page-faqs";
 
 export const metadata: Metadata = {
-  title: { absolute: "Admissions Open 2026 - Apply for Admission at Parul University Goa" },
-  description: "Apply for Parul University Goa Admissions 2026. Explore UG, PG and Diploma programs, eligibility, admission process, scholarships, required documents, fees, and important admission dates.",
+  title: { absolute: "Admissions Open 2027-28 - Apply for Admission at Parul University Goa" },
+  description: "Apply for Parul University Goa Admissions 2027-28. Explore UG, PG and Diploma programs, eligibility, admission process, scholarships, required documents, fees, and important admission dates.",
   alternates: { canonical: "/admissions" },
 };
 
@@ -43,7 +43,10 @@ export default function AdmissionsPage() {
       <WhyChoosePU />
       <TransportAndHostel />
       <TalkToUs />
-      <FinalCta />
+      <FinalCta
+        eyebrow="Admissions Open 2027-28"
+        description="Admissions are open for the 2027-28 academic year. Explore programmes, check eligibility, and take the first step toward a life worth talking about."
+      />
       <Faq faqs={admissionsFaqs} />
     </main>
   );
