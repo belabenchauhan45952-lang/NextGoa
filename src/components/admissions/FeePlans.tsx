@@ -262,7 +262,7 @@ export function FeePlans() {
       <div className="max-w-[1100px] mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <h2 className="text-ink mb-2 section-subheading">Fees · 2026-27</h2>
+          <h2 className="text-ink mb-2 section-subheading">Fees · 2027-28</h2>
           <h3 className="text-[#ee364f] mb-4 section-heading">
             Flexible Fee Plans!
           </h3>

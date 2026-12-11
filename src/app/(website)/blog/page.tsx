@@ -53,9 +53,9 @@ export default function StoriesPage() {
       <EventDigest />
 
       <FinalCta
-        eyebrow="Admissions Open 2026"
+        eyebrow="Admissions Open 2027-28"
         title="Want to be part of the next story?"
-        description="Apply for the 2026-27 academic year or come visit campus."
+        description="Apply for the 2027-28 academic year or come visit campus."
         actions={[
           {
             label: "Apply Now",

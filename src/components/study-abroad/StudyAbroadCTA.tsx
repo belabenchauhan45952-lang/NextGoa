@@ -19,11 +19,11 @@ export default function StudyAbroadCTA() {
         {/* Content */}
         <div className="relative z-10 flex flex-col items-center justify-center">
           <span className="bg-[#FFD523] text-black font-semibold px-6 py-2.5 rounded-full text-[14px] sm:text-[16px] mb-8 shadow-sm">
-            Admissions Open 2026
+            Admissions Open 2027-28
           </span>
 
           <h2 className="text-white mb-8 font-bold text-[28px] sm:text-[36px] md:text-[44px] leading-tight max-w-4xl">
-            Apply for 2026-27 and begin your Global Placement Story!
+            Apply for 2027-28 and begin your Global Placement Story!
           </h2>
 
           <div className="flex flex-col sm:flex-row items-center justify-center sm:gap-5 gap-3 w-full sm:w-auto">
@@ -46,7 +46,7 @@ export default function StudyAbroadCTA() {
               data-track
               data-track-event="whatsapp_click"
               data-track-text="Chat on WhatsApp"
-              data-track-header="Admissions Open 2026"
+              data-track-header="Admissions Open 2027-28"
               className="w-full sm:w-auto block sm:inline-block text-center bg-white/20 border border-white/40 backdrop-blur-md text-white px-8 py-3.5 rounded-full font-bold text-[16px] shadow-md hover:bg-white/30 transition-colors whitespace-nowrap"
               style={{ letterSpacing: '0.3px' }}
             >
