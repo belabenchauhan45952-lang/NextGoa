@@ -123,12 +123,9 @@ export function Hero({ data }: HeroProps) {
         {/* <span className="mt-8 inline-block rounded-full bg-sunshine px-6 py-2 text-sm font-bold text-ink shadow-sm">
           Admissions Open · 2026
         </span> */}
-        <a
-          href={data.buttonLink}
-          className="mt-8 inline-block rounded-full bg-sunshine px-6 py-2 text-sm font-bold text-ink shadow-sm"
-        >
+        <span className="mt-8 inline-block rounded-full bg-sunshine px-6 py-2 text-sm font-bold text-ink shadow-sm pointer-events-none select-none cursor-default">
           {data.buttonText}
-        </a>
+        </span>
       </div>
 
       {/* ── Hero logo — always mounted ── */}

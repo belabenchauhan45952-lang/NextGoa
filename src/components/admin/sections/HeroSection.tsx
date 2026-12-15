@@ -53,16 +53,9 @@ export default function HeroSection({ data, onChange, }: Props) {
         <textarea rows={3} className="form-control" value={data?.subtitle ?? ""} onChange={(e)=> update( "subtitle", e.target.value ) } />
       </div>
 
-      <div className="grid md:grid-cols-2 gap-5">
-        <div>
-          <label className="form-label"> Button Text </label>
-          <input className="form-control" value={data?.buttonText ?? ""} onChange={(e)=> update( "buttonText", e.target.value ) } />
-        </div>
-
-        <div>
-          <label className="form-label"> Button Link </label>
-          <input className="form-control" value={data?.buttonLink ?? ""} onChange={(e)=> update( "buttonLink", e.target.value ) } />
-        </div>
+      <div>
+        <label className="form-label"> Button Text </label>
+        <input className="form-control" value={data?.buttonText ?? ""} onChange={(e)=> update( "buttonText", e.target.value ) } />
       </div>
 
       <div>

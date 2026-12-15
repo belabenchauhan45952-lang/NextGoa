@@ -101,7 +101,7 @@ export function Hero() {
         <p className="mx-auto mt-6 max-w-2xl text-sm font-medium text-ink sm:text-lg">
           Go Beyond Degrees. Go Beyond Boundaries. Go <span className="text-brand font-bold">Goa.</span>
         </p>
-        <span className="mt-8 inline-block rounded-full bg-sunshine px-6 py-2 text-sm font-bold text-ink shadow-sm">
+        <span className="mt-8 inline-block rounded-full bg-sunshine px-6 py-2 text-sm font-bold text-ink shadow-sm pointer-events-none select-none cursor-default">
           Admissions Open · 2026
         </span>
       </div>
