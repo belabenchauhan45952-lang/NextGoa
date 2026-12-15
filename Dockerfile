@@ -1,12 +1,12 @@
+# syntax=docker/dockerfile:1
+
 # Stage 1: Install dependencies
 FROM node:20-alpine AS deps
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
-# COPY package.json package-lock.json ./
-# RUN npm ci
-COPY package.json ./
-RUN npm install
+COPY package.json package-lock.json ./
+RUN --mount=type=cache,target=/root/.npm npm ci
 
 # Stage 2: Build the application
 FROM node:20-alpine AS builder
@@ -17,7 +17,7 @@ COPY . .
 # Disables Next.js telemetry during telemetry collection phase
 ENV NEXT_TELEMETRY_DISABLED=1
 
-RUN npm run build
+RUN --mount=type=cache,target=/app/.next/cache npm run build
 
 # Stage 3: Production runner environment
 FROM node:20-alpine AS runner

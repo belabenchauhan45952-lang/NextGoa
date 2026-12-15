@@ -9,3 +9,12 @@ Dockerfile
 docker-compose.yml
 README.md
 .env*
+tsconfig.tsbuildinfo
+public/uploads
+public/goa-uploads
+/*.py
+/*.png
+/*.jpeg
+/*.html
+scratch_*
+*.bak
